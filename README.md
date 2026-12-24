@@ -27,7 +27,7 @@ Swipe left to delete. Keep what matters, ditch what doesn't.
 ## Features
 
 - Vertical swipe feed — scroll through photos and videos like a TikTok-style UI
-- Swipe-to-delete with system-level confirmation (Android 11+)
+- Swipe-to-delete with system-level confirmation (Android 11+ only; on older versions the app runs, but deleting is not supported yet)
 - Supports both images and videos in the same feed
 - Deleted items log persists across app sessions
 - Handles runtime permissions correctly for Android 8 through 14+
@@ -83,7 +83,7 @@ Open in Android Studio, sync Gradle, and run on a device or emulator. Grant medi
 ---
 
 ## Hardest Part
-Getting swipe-to-delete right across Android versions. Android 11+ requires launching a system `IntentSender` for user confirmation, while older versions need a direct `ContentResolver` update — both paths had to be handled cleanly without leaving the UI in a broken state if the user cancelled.
+Getting swipe-to-delete right. Android 11+ requires launching a system `IntentSender` for user confirmation, and the UI must not be left in a broken state if the user cancels. Older versions need a different approach that is not finished, so there the app shows a message and puts the item back.
 
 ## Most Interesting
 The feed UX. Using `ViewPager2` in vertical orientation with `ItemTouchHelper` for horizontal swipe gives the app a satisfying TikTok-like feel entirely within standard Android components — no third-party libraries needed.
